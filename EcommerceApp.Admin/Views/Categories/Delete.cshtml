@@ -1,0 +1,29 @@
+@model EcommerceApp.Domain.Entities.Category
+
+@{
+    ViewData["Title"] = "Delete Category";
+}
+
+<h1 class="h3 mb-3">Delete Category</h1>
+
+<div class="alert alert-warning">
+    This will permanently delete the category.
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Name</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+            <dt class="col-sm-3">Description</dt>
+            <dd class="col-sm-9 text-muted">@Model.Description</dd>
+        </dl>
+    </div>
+</div>
+
+<form asp-action="Delete" method="post" class="d-flex gap-2">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Back</a>
+</form>
+
